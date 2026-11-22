@@ -1,0 +1,39 @@
+/* Unterseiten von mibaso.de/schule (Vertretung, Einheiten, Stunden) */
+@font-face{font-family:'Source Sans 3';font-weight:400;font-display:swap;src:url('/schule/fonts/source-sans-3-latin-400-normal.woff2') format('woff2')}
+@font-face{font-family:'Source Sans 3';font-weight:700;font-display:swap;src:url('/schule/fonts/source-sans-3-latin-700-normal.woff2') format('woff2')}
+:root{--creme:#F7F3E8;--papier:#FFFDF8;--linie:#d7cfba;--gold:#C28A3A;--gruen:#2F4F3E;--gruen-hell:#E4EFE6;--tinte:#3b2a1c;--leise:#6b6152;
+--serif:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,'Noto Serif',Georgia,serif;
+--sans:'Source Sans 3',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{background:#26402F;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--creme);color:var(--tinte);font-family:var(--sans);font-size:clamp(16px,.4vw + 14px,20px);line-height:1.55;min-height:100vh;display:flex;flex-direction:column}
+a{color:var(--gruen)}
+.kopf{text-align:center;padding:max(22px,calc(env(safe-area-inset-top) + 14px)) 16px 8px}
+.kopf .pfad{font-size:13px;margin-bottom:8px}
+.kopf .pfad a{text-decoration:none;color:var(--leise)}
+.kopf .marke{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.kopf h1{font-family:var(--serif);font-weight:normal;font-size:clamp(28px,6vw,42px);margin:6px 0;color:var(--gruen);line-height:1.15}
+.kopf .unter{font-family:var(--serif);font-style:italic;color:var(--leise);font-size:clamp(14px,3.2vw,18px);max-width:720px;margin:0 auto}
+.kopf .strich{width:46px;height:3px;border-radius:2px;background:var(--gold);margin:16px auto 0}
+main{max-width:1000px;width:100%;margin:0 auto;flex:1 0 auto;padding:20px clamp(16px,4vw,28px) 40px}
+h2{font-family:var(--serif);font-weight:normal;color:var(--gruen);font-size:clamp(21px,3.6vw,27px);margin:1.4em 0 .4em;padding-bottom:6px;border-bottom:2px solid var(--gruen)}
+h3{font-family:var(--serif);font-weight:normal;font-size:1.2em;margin:1.1em 0 .3em;color:var(--gruen)}
+table{border-collapse:collapse;width:100%;background:var(--papier);font-size:.95em;margin:.4em 0 1em}
+th,td{border:1px solid var(--linie);padding:.5em .7em;text-align:left;vertical-align:top}
+th{background:var(--gruen-hell)}
+td:first-child{white-space:nowrap}
+.kasten{background:var(--papier);border:1px solid var(--linie);border-radius:14px;padding:.9em 1.1em;margin:.6em 0}
+.knopfreihe{display:flex;gap:.55em;flex-wrap:wrap;margin:.8em 0}
+.knopf{display:inline-flex;align-items:center;gap:.35em;border:1.5px solid var(--gruen);border-radius:999px;padding:.55em 1.05em;font:inherit;font-size:.92em;font-weight:700;background:var(--gruen);color:#fff;text-decoration:none;cursor:pointer}
+.knopf.zart{background:#fff;color:var(--gruen)}
+.klein{font-size:.85em;color:var(--leise)}
+.raster{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.karte{display:block;text-decoration:none;color:var(--tinte);background:var(--papier);border:1px solid var(--linie);border-top:3px solid var(--gruen);border-radius:14px;padding:.85em 1em}
+.karte b{display:block;font-family:var(--serif);font-weight:normal;font-size:1.15em;color:var(--gruen)}
+.karte span{display:block;font-size:.88em;color:var(--leise);margin-top:.2em}
+.karte i{font-style:normal;font-size:.72em;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+main ol,main ul{padding-left:1.3em}
+@media (max-width:640px){main table{display:block;overflow-x:auto}}
+footer{flex-shrink:0;margin-top:20px;background:linear-gradient(135deg,#26402F,#3A5F4A);color:#F7F3E8;font-size:13px;padding:22px 18px max(22px,calc(env(safe-area-inset-bottom) + 14px));text-align:center;line-height:1.9}
+footer a{color:#F7F3E8}
+@media print{html,body{background:#fff}.noprint,footer,.kopf .pfad{display:none!important}main{padding:0;max-width:none}h2{margin-top:.8em}}

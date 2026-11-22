@@ -104,6 +104,15 @@
   .infoblatt a{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--akzent);color:var(--akzent);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:13.5px;font-weight:600;}
   .infoblatt a:hover{background:color-mix(in srgb, var(--akzent) 8%, transparent);}
   .infoblatt a.neben{border-color:var(--linie);font-weight:600;}
+  /* Unterrichtsmaterial Biologie: Vertretung, Einheiten, Stunden */
+  .material{background:var(--papier);border:1px solid var(--linie);border-left:4px solid var(--akzent);border-radius:14px;padding:16px 18px 12px;margin:0 0 18px;font-family:var(--sans);}
+  .material h3{font-family:'Iowan Old Style','Palatino Linotype','Book Antiqua',Palatino,'Noto Serif',Georgia,serif;font-size:19px;font-weight:normal;color:var(--akzent);margin-bottom:4px;}
+  .material>p{font-size:13.5px;color:var(--leise);margin-bottom:10px;}
+  .material .reihen{display:grid;gap:10px 22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));}
+  .material .reihe{font-size:13.5px;line-height:1.5;}
+  .material .reihe b{display:block;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--akzent);margin-bottom:2px;}
+  .material .reihe a{color:var(--akzent);font-weight:600;text-decoration:none;border-bottom:1px solid color-mix(in srgb, var(--akzent) 35%, transparent);}
+  .material .vertretung{display:inline-block;background:var(--akzent);color:#F7F3E8!important;border:0!important;border-radius:999px;padding:7px 15px;margin:2px 0 4px;}
   .kc-hinweis{font-family:var(--sans);font-size:12px;color:var(--leise);
     text-align:center;margin:-6px 0 clamp(24px,4vw,34px);}
 
@@ -298,6 +307,25 @@
     150 Pflanzen- und zahlreichen Tierarten aus der Region. Jeder Eintrag führt
     direkt zur passenden Station — ohne Umweg über eine Übersicht.</p>
     <p class="infoblatt"><a href="infoblatt-biologie.html?druck=1">🖨️ Infoblatt Biologie drucken</a><a class="neben" href="infoblatt-biologie.pdf" download>📄 PDF</a><span>A4 · mit QR-Code zum Aushängen oder Austeilen</span></p>
+
+    <div class="material" id="unterrichtsmaterial">
+      <h3>Fertiges Unterrichtsmaterial</h3>
+      <p>Ausgearbeitet für Klasse 5/6: zuerst Einzelarbeit, Partnerarbeit nach Wahl, Sicherung mündlich und an der Tafel – ohne Arbeitsblätter.</p>
+      <div class="reihen">
+        <div class="reihe"><b>Vertretungsstunde</b>
+          <a class="vertretung" href="vertretung/">Vertretung ohne Vorbereitung</a><br>
+          Ein Lernspiel, drei Abschlussfragen mit Antworten, QR-Code fürs Board. Je Spiel ein Vertretungsblatt fürs Fach oder eine fertige E-Mail.</div>
+        <div class="reihe"><b>Unterrichtseinheiten</b>
+          <a href="bluete-und-frucht/">Von der Blüte zur Frucht</a> · <a href="tiere-im-winter/">Tiere im Winter</a><br>
+          Lernpfade und Spiele, Stunde für Stunde durchgeplant.</div>
+        <div class="reihe"><b>Stunden zu den Lernspielen</b>
+          <a href="sammelflug/">Sammelflug</a> · <a href="pollenpost/">Pollenpost</a> · <a href="wettlauf-ums-licht/">Wettlauf ums Licht</a> · <a href="haehersaat/">Hähersaat</a> · <a href="kalte-kost/">Kalte Kost</a> · <a href="nestwerk/">Nestwerk</a></div>
+        <div class="reihe"><b>Am Board</b>
+          <a href="https://bio.mibaso.de/tafel/">Bildtafel</a>: Arten groß nebeneinander, zum Vergleichen, Zuordnen und Rätseln. Jede Station und jedes Spiel hat einen Tafelmodus.</div>
+        <div class="reihe"><b>Handreichungen (Word)</b>
+          <a href="handreichung-lernpfade.docx">Lernpfade im Unterricht</a> · <a href="handreichung-lernspiele.docx">Lernspiele im Unterricht</a></div>
+      </div>
+    </div>
 
     <div class="karten">
 
@@ -1029,8 +1057,10 @@
     <p><b>Für die Vertretungsstunde.</b> Zu jedem Fach gibt es ein Infoblatt mit QR-Code:
     <a href="infoblatt-biologie.html">Biologie</a> · <a href="infoblatt-chemie.html">Chemie</a> ·
     <a href="infoblatt-geschichte.html">Geschichte und Erdgeschichte</a> (je eine A4-Seite zum Drucken oder als PDF).
-    Einfach ausdrucken und ins Vertretungsfach legen – die Schülerinnen und Schüler scannen den Code
-    und legen los. In Historia und der Zeitreise lässt sich der Ton ausschalten, die Sprechertexte erscheinen
+    Für Biologie gibt es eine <a href="vertretung/">fertige Vertretungsstunde</a>: Jedes Kind spielt in Einzelarbeit
+    ein Lernspiel, am Ende stellt die Vertretung drei Fragen – die Antworten stehen dabei. Je Spiel liegt ein
+    Vertretungsblatt zum Ins-Fach-Legen bereit; wer krank zu Hause ist, schickt dieselbe Stunde mit einem Klick als E-Mail.
+    In Historia und der Zeitreise lässt sich der Ton ausschalten, die Sprechertexte erscheinen
     dann zum Mitlesen. Für die große Zeitreise gibt es zusätzlich einen Quizbogen mit Lösung zum
     Ankreuzen am Beamer. So klappt die Stunde auch ohne Kopfhörer.</p>
     <p><b>Auf Smartphone und Tablet.</b> Alle Einheiten sind für diese Geräte gemacht

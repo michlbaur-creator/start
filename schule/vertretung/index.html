@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Vertretungsstunde Biologie · mibaso.de/schule</title>
+<meta name="description" content="Eine Biologie-Vertretungsstunde ohne Vorbereitung: sechs Lernspiele, Ablauf für 45 Minuten, je drei Abschlussfragen mit Antworten, Vertretungsblatt mit QR-Code zum Drucken oder per E-Mail.">
+<link rel="canonical" href="https://mibaso.de/schule/vertretung/">
+<link rel="icon" href="../../assets/favicon-32.png" sizes="32x32">
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<meta name="theme-color" content="#2F4F3E">
+<link rel="stylesheet" href="../stil.css?v=1">
+<style>
+.wahl{display:flex;flex-wrap:wrap;gap:.5em;margin:.6em 0 1em}
+.wahl button{font:inherit;font-size:.95em;font-weight:700;border:1.5px solid var(--linie);background:#fff;border-radius:999px;padding:.45em 1em;cursor:pointer;color:var(--tinte)}
+.wahl button[aria-pressed=true]{background:var(--gruen);border-color:var(--gruen);color:#fff}
+.spiel{display:none}.spiel.an{display:block}
+.spiel .was{margin:.2em 0 .6em;color:var(--leise)}
+.frage{background:var(--papier);border:1px solid var(--linie);border-radius:12px;margin:.5em 0;padding:.7em 1em}
+.frage summary{cursor:pointer;font-weight:700;list-style:none}
+.frage summary::-webkit-details-marker{display:none}
+.frage summary::after{content:"Antwort zeigen";float:right;font-size:.78em;color:var(--gold);margin-left:.6em}
+.frage[open] summary::after{content:"Antwort"}
+.frage p{margin:.5em 0 0;color:var(--gruen);font-weight:700}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:.6em 0}
+.wege .kasten{margin:0}
+.wege h3{margin-top:0}
+.qr-ebene{position:fixed;inset:0;z-index:50;background:#FBF8F1;display:none;flex-direction:column;align-items:center;justify-content:center;gap:2vh;padding:3vh 3vw;text-align:center}
+.qr-ebene.offen{display:flex}
+.qr-ebene img{width:min(62vh,80vw);height:auto;image-rendering:pixelated}
+.qr-ebene .gross{font-family:var(--serif);font-size:clamp(26px,4vw,64px);color:var(--gruen);line-height:1.1}
+.qr-ebene .adr{font-size:clamp(16px,2vw,32px);color:var(--tinte)}
+@media print{.spiel{display:block!important;break-inside:avoid}.wahl,.wege,.qr-ebene{display:none!important}.frage summary::after{content:none}.frage{border:0;padding:.15em 0;margin:0;background:none}}
+</style>
+</head>
+<body>
+<header class="kopf">
+  <div class="pfad"><a href="../">‹ mibaso.de/schule</a></div>
+  <div class="marke">Biologie · Klasse 5/6</div>
+  <h1>Vertretungsstunde</h1>
+  <p class="unter">Eine sinnvolle Biologie-Stunde ohne Vorbereitung, ohne Material und ohne Fachwissen: ein Lernspiel in Einzelarbeit und drei Fragen zum Abschluss.</p>
+  <div class="strich"></div>
+</header>
+<main>
+  <h2>Ablauf in 45 Minuten</h2>
+  <table>
+    <tr><th>Zeit</th><th>Phase</th><th>Was geschieht</th></tr>
+    <tr><td>5 Min</td><td>Start</td><td>Jedes Kind öffnet das Spiel auf seinem Gerät: QR-Code am Board zeigen (Knopf „QR-Code für die Klasse“ unten) oder <b>bio.mibaso.de</b> an die Tafel schreiben, dann Spielecke.</td></tr>
+    <tr><td>30 Min</td><td>Spielen</td><td>Einzelarbeit: Stufe 1, dann Stufe 2, dann Stufe 3. Wer festhängt, darf sich mit dem Nachbarn beraten. Wer alle Stufen hat, versucht drei Sterne oder öffnet den passenden Forscherpass.</td></tr>
+    <tr><td>10 Min</td><td>Abschluss</td><td>Die drei Fragen unten mündlich stellen. Wer will, zeigt am Board seinen besten Zug.</td></tr>
+  </table>
+  <p class="klein">Zu wenig Geräte? Zwei Kinder teilen sich eines, oder die Klasse spielt gemeinsam am Board: Ein Kind tippt, die Klasse schlägt den nächsten Zug vor. Sterne sind Ansporn, keine Note.</p>
+
+  <h2>Spiel wählen</h2>
+  <div class="wahl noprint" id="wahl" role="group" aria-label="Spiel wählen"></div>
+  <div id="spiele"></div>
+
+  <h2 class="noprint">Für die Fachlehrkraft: Vertretung weitergeben</h2>
+  <div class="wege noprint">
+    <div class="kasten"><h3>Ins Fach legen</h3><p class="klein">Ein A4-Blatt mit Ablauf, QR-Code für die Klasse und den drei Fragen mit Antworten. Oben Felder für Klasse, Datum, Raum und einen Hinweis.</p>
+      <div class="knopfreihe"><a class="knopf" id="blatt" href="#">🖨️ Vertretungsblatt</a></div></div>
+    <div class="kasten"><h3>Von zu Hause per E-Mail</h3><p class="klein">Eine fertige E-Mail mit allen Links. Klasse und Raum noch eintragen, dann absenden.</p>
+      <div class="knopfreihe"><a class="knopf" id="mail" href="#">✉️ E-Mail schreiben</a><button class="knopf zart" id="teilen" type="button" hidden>📤 Teilen</button></div></div>
+    <div class="kasten"><h3>Im Klassenraum</h3><p class="klein">Am Board den QR-Code groß zeigen. Die Kinder scannen ihn und landen direkt im Spiel.</p>
+      <div class="knopfreihe"><button class="knopf" id="qr" type="button">▣ QR-Code für die Klasse</button></div></div>
+  </div>
+  <div class="knopfreihe noprint"><button class="knopf zart" id="alle" type="button">🖨️ Alle 18 Fragen drucken</button></div>
+  <p class="klein noprint" id="ios-hinweis" hidden>iPhone/iPad: „Drucken“ und „Vertretungsblatt“ öffnen das Teilen-Menü – dort „Drucken“ wählen.</p>
+  <p class="klein">Für längere Vertretungen eignen sich die Forscherpässe auf <a href="https://bio.mibaso.de">bio.mibaso.de</a>: Ihre Stationen dauern je 8 bis 12 Minuten und erklären sich selbst. Ausgearbeitete Einheiten und Stunden stehen auf <a href="../#unterrichtsmaterial">mibaso.de/schule</a>.</p>
+</main>
+<div class="qr-ebene" id="qrEbene" role="dialog" aria-modal="true" aria-label="QR-Code für die Klasse">
+  <div class="gross" id="qrTitel"></div>
+  <img id="qrBild" alt="QR-Code zum Spiel">
+  <div class="adr" id="qrAdr"></div>
+  <button class="knopf" id="qrZu" type="button">✕ Schließen</button>
+</div>
+<footer>
+  Frei für Unterricht und Lehrerbildung, Quelle: mibaso.de · Kostenlos und werbefrei · ein privates Projekt von Michael Baur<br>
+  <a href="../">mibaso.de/schule</a> · <a href="../../ueber/">Über mich</a> · <a href="../../impressum/">Impressum &amp; Datenschutz</a>
+</footer>
+<script>
+var S = [{"id": "sammelflug", "n": "Sammelflug", "url": "https://bio.mibaso.de/fauna/interaktiv/sammelflug.html", "pass_": "Wiesenpass", "was": "Als Wildbiene Nektar und Pollen sammeln, bevor Regen und Traktor kommen.", "weg": "Spielecke → Sammelflug", "f": [["Warum konnte die Sandbiene den Rotklee nicht nutzen?", "Ihr Rüssel ist zu kurz, der Nektar steckt zu tief."], ["Was geschah, als die Wiese gemäht wurde?", "Die Blüten waren weg. Nur der ungemähte Wegrand blieb als Nahrung."], ["Wofür sammelt die Biene den Pollen?", "Als Futter für ihre Larven im Nest."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m2%200h2m1%200h1m1%200h2m1%200h7m2%200h7m-33%201h1m5%200h1m3%200h2m3%200h1m1%200h2m1%200h2m1%200h2m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m2%200h4m1%200h1m1%200h2m2%200h1m1%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m4%200h1m1%200h1m4%200h2m2%200h1m3%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m3%200h2m4%200h3m2%200h1m1%200h1m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h1m8%200h5m2%200h1m1%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-23%201h1m6%200h2m1%200h2m1%200h2m-25%201h1m2%200h1m1%200h2m1%200h3m2%200h4m4%200h1m1%200h3m1%200h1m-28%201h1m2%200h1m1%200h1m1%200h2m1%200h1m3%200h1m1%200h1m3%200h2m2%200h4m3%200h2m-28%201h2m2%200h1m6%200h1m2%200h4m1%200h1m2%200h2m1%200h1m1%200h1m-33%201h1m2%200h3m1%200h3m1%200h1m2%200h1m1%200h1m2%200h1m1%200h1m1%200h2m3%200h2m1%200h1m-32%201h1m5%200h5m4%200h1m2%200h1m2%200h1m1%200h4m2%200h1m2%200h1m-31%201h1m4%200h4m4%200h3m1%200h4m1%200h6m1%200h2m-33%201h2m1%200h2m1%200h2m2%200h2m1%200h2m6%200h3m1%200h2m3%200h2m-30%201h2m1%200h1m1%200h1m1%200h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h2m1%200h1m4%200h1m-32%201h1m1%200h1m3%200h1m1%200h1m1%200h1m2%200h1m3%200h1m2%200h5m1%200h1m1%200h1m2%200h1m-30%201h1m5%200h1m3%200h3m8%200h1m1%200h1m1%200h1m1%200h1m-29%201h1m1%200h1m1%200h3m1%200h6m3%200h1m1%200h1m5%200h1m3%200h3m-31%201h1m1%200h1m4%200h1m1%200h1m2%200h4m1%200h4m1%200h4m3%200h1m-32%201h1m4%200h9m2%200h4m1%200h1m2%200h2m1%200h1m3%200h1m-29%201h2m2%200h1m2%200h2m1%200h1m1%200h3m2%200h3m1%200h3m2%200h4m-33%201h2m1%200h4m2%200h1m1%200h3m1%200h1m2%200h3m4%200h3m1%200h1m2%200h1m-32%201h2m1%200h2m2%200h1m1%200h1m3%200h1m1%200h1m1%200h1m2%200h2m1%200h2m1%200h3m1%200h1m-32%201h1m1%200h1m1%200h1m1%200h5m1%200h1m1%200h4m1%200h3m1%200h7m1%200h2m-25%201h6m4%200h2m1%200h1m1%200h2m3%200h2m2%200h1m-33%201h7m2%200h3m2%200h1m1%200h1m3%200h1m3%200h1m1%200h1m1%200h4m-32%201h1m5%200h1m1%200h1m1%200h3m1%200h1m1%200h1m3%200h3m1%200h1m3%200h1m2%200h1m-32%201h1m1%200h3m1%200h1m4%200h1m1%200h1m1%200h2m3%200h3m1%200h6m2%200h1m-33%201h1m1%200h3m1%200h1m1%200h5m1%200h2m4%200h2m1%200h1m2%200h1m1%200h2m-30%201h1m1%200h3m1%200h1m2%200h3m1%200h2m6%200h2m5%200h1m1%200h1m1%200h1m-33%201h1m5%200h1m8%200h7m1%200h2m-25%201h7m1%200h2m2%200h2m2%200h1m4%200h1m2%200h2m2%200h2m1%200h1%27%2F%3E%3C%2Fsvg%3E"}, {"id": "pollenpost", "n": "Pollenpost", "url": "https://bio.mibaso.de/flora/interaktiv/pollenpost.html", "pass_": "Pflanzenpass", "was": "Pollen von Blüte zu Blüte tragen – aber nur zur gleichen Art.", "weg": "Spielecke → Pollenpost", "f": [["Warum muss der Pollen zu einer anderen Blüte derselben Art?", "Nur dort kann er befruchten. Fremdbestäubung mischt die Erbanlagen."], ["Was bekommt das Insekt für seinen Dienst?", "Nektar als Energie und Pollen als Nahrung."], ["Warum sind Nachtblüten hell und duften stark?", "Nachtfalter finden sie so auch im Dunkeln."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m5%200h1m3%200h4m3%200h1m2%200h7m-33%201h1m5%200h1m3%200h3m2%200h2m3%200h1m1%200h1m3%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h3m3%200h2m4%200h2m4%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m3%200h1m4%200h1m4%200h3m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m3%200h9m1%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h7m2%200h1m3%200h1m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h3m1%200h1m3%200h1m3%200h3m-23%201h1m1%200h5m2%200h2m1%200h3m2%200h1m4%200h1m1%200h1m1%200h5m-30%201h5m3%200h1m3%200h2m1%200h6m1%200h1m2%200h2m1%200h2m1%200h1m-30%201h5m1%200h2m2%200h4m4%200h1m2%200h3m1%200h1m1%200h2m-32%201h6m2%200h3m1%200h2m2%200h1m1%200h1m1%200h2m1%200h1m1%200h2m1%200h3m1%200h1m-32%201h2m2%200h3m2%200h1m3%200h1m1%200h1m1%200h1m1%200h1m1%200h4m1%200h3m-30%201h1m1%200h4m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m2%200h4m1%200h1m1%200h3m2%200h3m-33%201h2m1%200h2m1%200h1m2%200h5m1%200h3m6%200h8m-32%201h1m1%200h2m1%200h1m1%200h1m3%200h1m1%200h3m2%200h1m2%200h1m3%200h2m2%200h2m-31%201h3m1%200h6m1%200h5m1%200h1m1%200h1m2%200h4m1%200h2m3%200h1m-32%201h2m4%200h2m3%200h1m1%200h1m3%200h3m2%200h2m1%200h2m1%200h4m-33%201h1m1%200h1m3%200h1m1%200h3m2%200h1m1%200h2m1%200h1m3%200h1m4%200h2m1%200h2m-32%201h1m1%200h3m5%200h2m1%200h3m2%200h6m3%200h5m-31%201h1m4%200h5m1%200h1m1%200h2m2%200h2m2%200h4m2%200h2m1%200h1m-32%201h2m5%200h3m1%200h1m2%200h10m2%200h1m5%200h1m-33%201h1m3%200h4m4%200h1m1%200h1m6%200h1m2%200h1m4%200h1m1%200h1m-32%201h1m1%200h1m1%200h1m2%200h1m1%200h3m2%200h1m1%200h1m1%200h5m3%200h5m1%200h1m-33%201h1m1%200h2m1%200h2m1%200h3m1%200h2m3%200h1m1%200h1m2%200h8m1%200h1m-24%201h1m2%200h1m2%200h1m1%200h4m1%200h2m1%200h1m3%200h1m1%200h1m1%200h1m-33%201h7m3%200h1m1%200h4m1%200h1m2%200h1m2%200h2m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h1m1%200h1m6%200h8m3%200h3m-31%201h1m1%200h3m1%200h1m1%200h2m3%200h4m2%200h1m2%200h1m1%200h6m1%200h1m-32%201h1m1%200h3m1%200h1m1%200h2m1%200h5m1%200h3m1%200h5m2%200h5m-33%201h1m1%200h3m1%200h1m1%200h2m3%200h1m1%200h3m8%200h2m2%200h1m-31%201h1m5%200h1m3%200h2m1%200h1m1%200h1m4%200h3m2%200h2m1%200h3m-31%201h7m1%200h3m2%200h5m4%200h6m3%200h1%27%2F%3E%3C%2Fsvg%3E"}, {"id": "lichtrennen", "n": "Wettlauf ums Licht", "url": "https://bio.mibaso.de/flora/interaktiv/lichtrennen.html", "pass_": "Waldpass", "was": "Als Frühblüher Licht sammeln, bevor sich das Blätterdach schließt.", "weg": "Spielecke → Wettlauf ums Licht", "f": [["Warum blüht das Buschwindröschen schon im März?", "Dann fällt noch Licht auf den Waldboden. Später schließt das Laub das Kronendach."], ["Woher hat die Pflanze so früh im Jahr schon Kraft?", "Aus einem Vorrat im Boden: Wurzelstock, Knolle oder Zwiebel."], ["Wie breitet sich das Buschwindröschen aus?", "Mit seinem Wurzelstock zu großen Teppichen."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m1%200h1m1%200h3m1%200h3m1%200h1m1%200h1m2%200h1m2%200h7m-33%201h1m5%200h1m2%200h1m1%200h2m3%200h1m2%200h1m1%200h1m4%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m1%200h3m1%200h3m2%200h5m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h4m2%200h1m3%200h1m1%200h1m3%200h1m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h3m1%200h1m2%200h2m2%200h1m1%200h1m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h2m6%200h2m1%200h2m3%200h1m1%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h2m1%200h2m2%200h4m2%200h1m1%200h2m-25%201h1m3%200h1m1%200h4m1%200h2m4%200h1m2%200h3m1%200h6m2%200h1m-31%201h1m4%200h1m3%200h1m1%200h1m1%200h4m4%200h1m1%200h1m3%200h3m-32%201h1m1%200h5m1%200h3m1%200h1m2%200h1m1%200h2m2%200h1m1%200h1m1%200h2m2%200h1m1%200h1m-30%201h1m8%200h2m1%200h1m2%200h2m1%200h2m2%200h3m5%200h1m-33%201h1m2%200h1m1%200h3m1%200h2m1%200h4m1%200h1m1%200h5m2%200h1m1%200h2m1%200h2m-33%201h2m1%200h1m1%200h1m3%200h2m1%200h2m2%200h1m1%200h1m4%200h1m1%200h1m4%200h1m-31%201h2m2%200h3m1%200h5m1%200h1m1%200h1m1%200h1m3%200h2m1%200h3m3%200h1m-32%201h4m1%200h1m1%200h1m2%200h5m2%200h1m1%200h5m1%200h2m1%200h1m-28%201h1m4%200h1m2%200h1m1%200h2m1%200h2m1%200h1m2%200h5m1%200h1m1%200h1m2%200h1m-32%201h1m3%200h2m1%200h1m3%200h2m1%200h2m1%200h2m2%200h1m1%200h3m3%200h2m-30%201h1m1%200h2m1%200h2m1%200h2m4%200h1m1%200h2m4%200h5m1%200h1m1%200h1m-32%201h1m6%200h2m1%200h3m1%200h4m1%200h4m1%200h1m2%200h1m3%200h1m-29%201h1m2%200h1m2%200h2m2%200h1m2%200h1m1%200h1m1%200h5m1%200h4m2%200h1m-33%201h3m1%200h2m4%200h2m1%200h1m3%200h2m1%200h1m2%200h1m1%200h1m1%200h1m3%200h1m-29%201h1m1%200h4m2%200h1m2%200h2m1%200h2m2%200h4m3%200h1m1%200h2m-30%201h4m1%200h1m1%200h1m3%200h5m1%200h3m4%200h2m3%200h2m-33%201h12m2%200h1m2%200h1m2%200h3m1%200h6m2%200h1m-25%201h1m1%200h7m1%200h1m1%200h3m1%200h1m3%200h1m1%200h2m-32%201h7m1%200h1m3%200h1m2%200h3m2%200h1m3%200h1m1%200h1m1%200h2m1%200h1m-32%201h1m5%200h1m2%200h1m1%200h2m1%200h1m1%200h2m1%200h4m1%200h1m3%200h1m-29%201h1m1%200h3m1%200h1m1%200h2m1%200h1m1%200h2m3%200h1m1%200h3m1%200h6m2%200h1m-33%201h1m1%200h3m1%200h1m2%200h1m1%200h1m1%200h1m2%200h3m4%200h2m1%200h5m-31%201h1m1%200h3m1%200h1m5%200h3m1%200h1m1%200h1m1%200h1m1%200h3m1%200h4m-30%201h1m5%200h1m2%200h2m2%200h2m2%200h2m1%200h2m1%200h2m1%200h1m-27%201h7m1%200h1m1%200h1m2%200h5m1%200h6m1%200h1m5%200h1%27%2F%3E%3C%2Fsvg%3E"}, {"id": "haehersaat", "n": "Hähersaat", "url": "https://bio.mibaso.de/flora/interaktiv/haehersaat.html", "pass_": "Waldpass", "was": "Als Eichelhäher Eicheln verstecken – was du vergisst, wird zum Baum.", "weg": "Spielecke → Hähersaat", "f": [["Warum fliegt eine Eichel nicht mit dem Wind?", "Sie ist zu schwer. Tiere tragen sie fort."], ["Was hat die Eiche davon, dass der Häher Eicheln sammelt?", "Er versteckt viele und vergisst einige. Daraus wachsen junge Eichen, weit weg vom Mutterbaum."], ["Warum flieht der Häher in die Fichten?", "Dort ist er vor dem Habicht geschützt."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m2%200h1m2%200h1m3%200h4m1%200h1m1%200h1m2%200h7m-33%201h1m5%200h1m2%200h1m1%200h2m2%200h2m3%200h1m5%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h2m4%200h2m4%200h2m4%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m3%200h1m4%200h1m4%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h2m1%200h8m1%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h7m2%200h1m3%200h1m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h4m4%200h1m3%200h3m-23%201h1m1%200h5m2%200h6m2%200h1m4%200h1m1%200h1m1%200h5m-31%201h4m1%200h1m7%200h2m1%200h6m1%200h1m2%200h2m1%200h2m1%200h1m-33%201h2m1%200h2m1%200h2m5%200h4m7%200h3m1%200h1m1%200h2m-30%201h2m1%200h1m2%200h1m3%200h2m2%200h1m1%200h1m1%200h4m1%200h2m1%200h3m1%200h1m-32%201h9m2%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h4m1%200h3m-30%201h1m1%200h1m1%200h1m2%200h1m1%200h1m1%200h1m1%200h1m1%200h1m2%200h4m1%200h1m2%200h2m2%200h3m-33%201h2m1%200h2m1%200h1m1%200h6m1%200h3m6%200h8m-32%201h1m2%200h1m1%200h1m2%200h1m3%200h4m2%200h1m2%200h1m2%200h3m2%200h2m-31%201h3m1%200h6m2%200h4m1%200h1m1%200h1m2%200h4m1%200h2m3%200h1m-33%201h3m4%200h3m2%200h3m3%200h4m1%200h2m1%200h2m1%200h4m-33%201h3m1%200h3m1%200h3m2%200h1m1%200h2m1%200h1m2%200h1m4%200h3m1%200h2m-32%201h4m1%200h1m3%200h1m1%200h1m3%200h1m2%200h6m3%200h5m-29%201h1m2%200h2m1%200h2m1%200h2m1%200h1m2%200h2m2%200h4m2%200h2m1%200h1m-32%201h1m1%200h2m1%200h1m1%200h1m1%200h1m5%200h7m1%200h1m2%200h1m5%200h1m-33%201h1m1%200h1m1%200h3m1%200h1m2%200h2m1%200h1m6%200h1m7%200h1m1%200h1m-32%201h1m1%200h1m1%200h1m2%200h1m1%200h4m1%200h1m1%200h1m1%200h5m3%200h5m1%200h1m-33%201h1m1%200h2m1%200h2m1%200h6m3%200h1m1%200h1m2%200h1m1%200h6m1%200h1m-24%201h1m2%200h1m1%200h2m1%200h4m1%200h2m1%200h1m3%200h1m1%200h1m1%200h1m-33%201h7m2%200h2m1%200h1m2%200h1m1%200h1m2%200h2m1%200h2m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h3m3%200h1m2%200h8m3%200h3m-31%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m2%200h2m2%200h1m2%200h1m1%200h6m1%200h1m-32%201h1m1%200h3m1%200h1m1%200h4m1%200h1m1%200h1m1%200h3m1%200h5m2%200h5m-33%201h1m1%200h3m1%200h1m1%200h2m3%200h1m1%200h3m8%200h2m2%200h1m-31%201h1m5%200h1m3%200h4m1%200h1m4%200h3m5%200h3m-31%201h7m1%200h3m2%200h5m4%200h4m1%200h1m3%200h1%27%2F%3E%3C%2Fsvg%3E"}, {"id": "kalte-kost", "n": "Kalte Kost", "url": "https://bio.mibaso.de/fauna/interaktiv/kalte-kost.html", "pass_": "Winterpass", "was": "Als Kohlmeise genug Futter finden und rechtzeitig im Nistkasten sein.", "weg": "Spielecke → Kalte Kost", "f": [["Warum braucht die Meise im Winter so viel Futter?", "Sie hält ihre Körpertemperatur gleich und verliert bei Kälte ständig Wärme."], ["Warum ist Brot schlechtes Futter?", "Es quillt im Magen auf und verdirbt schnell."], ["Warum plustert sich die Meise auf?", "Zwischen den Federn bleibt mehr Luft, und ruhende Luft hält die Wärme."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m1%200h1m3%200h1m3%200h4m3%200h1m2%200h7m-33%201h1m5%200h1m1%200h2m1%200h1m2%200h1m1%200h3m3%200h3m1%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m6%200h2m1%200h1m1%200h3m3%200h1m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m8%200h1m4%200h3m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m3%200h4m2%200h1m2%200h1m1%200h1m4%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m2%200h2m1%200h1m1%200h6m2%200h1m1%200h1m1%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h2m4%200h5m3%200h3m-25%201h1m1%200h2m1%200h3m1%200h2m1%200h1m1%200h6m1%200h1m4%200h1m2%200h1m1%200h2m-33%201h2m1%200h2m3%200h1m1%200h5m1%200h5m2%200h1m2%200h2m1%200h2m1%200h1m-29%201h4m3%200h3m2%200h3m1%200h2m1%200h1m1%200h1m1%200h3m1%200h2m-33%201h3m4%200h1m3%200h1m3%200h1m3%200h2m2%200h2m1%200h2m1%200h1m1%200h2m-32%201h2m1%200h1m1%200h2m1%200h2m3%200h1m1%200h1m1%200h1m1%200h1m1%200h4m1%200h3m-29%201h1m1%200h2m3%200h1m1%200h1m1%200h1m1%200h1m2%200h1m1%200h1m4%200h1m4%200h1m1%200h1m-30%201h1m1%200h5m1%200h3m1%200h1m2%200h3m1%200h2m3%200h1m2%200h1m-30%201h3m4%200h1m1%200h1m1%200h1m3%200h1m2%200h1m2%200h1m3%200h2m2%200h2m-30%201h2m2%200h2m1%200h1m1%200h3m5%200h6m1%200h2m1%200h3m-31%201h1m2%200h1m5%200h2m1%200h2m1%200h2m3%200h4m1%200h2m1%200h2m2%200h1m-33%201h1m1%200h1m1%200h1m1%200h3m1%200h3m1%200h3m1%200h1m3%200h1m3%200h3m1%200h2m-31%201h1m1%200h2m3%200h1m1%200h2m5%200h1m1%200h1m2%200h1m1%200h2m2%200h1m2%200h2m-32%201h1m1%200h1m1%200h2m5%200h2m2%200h1m4%200h1m1%200h2m2%200h1m1%200h2m-31%201h3m1%200h2m2%200h1m2%200h1m3%200h2m1%200h6m2%200h1m5%200h1m-31%201h3m1%200h1m1%200h2m1%200h1m3%200h1m1%200h1m2%200h1m2%200h1m2%200h2m2%200h3m-32%201h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m3%200h1m2%200h1m1%200h1m3%200h3m2%200h1m1%200h2m-33%201h1m2%200h1m2%200h2m3%200h2m4%200h1m1%200h1m2%200h8m1%200h1m-24%201h2m1%200h2m1%200h3m1%200h3m1%200h3m3%200h2m-30%201h7m1%200h2m2%200h2m2%200h9m1%200h1m1%200h1m-29%201h1m5%200h1m1%200h1m5%200h1m1%200h9m3%200h3m-31%201h1m1%200h3m1%200h1m6%200h1m1%200h14m1%200h3m-33%201h1m1%200h3m1%200h1m1%200h1m3%200h1m3%200h1m6%200h1m3%200h1m1%200h1m2%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m4%200h1m1%200h2m9%200h2m2%200h1m-31%201h1m5%200h1m2%200h2m1%200h1m1%200h1m2%200h2m3%200h3m1%200h3m3%200h1m-33%201h7m1%200h2m1%200h1m4%200h4m1%200h1m1%200h1m4%200h1m1%200h1%27%2F%3E%3C%2Fsvg%3E"}, {"id": "nestwerk", "n": "Nestwerk", "url": "https://bio.mibaso.de/fauna/interaktiv/nestwerk.html", "pass_": "Vogelpass", "was": "Als Amsel, Rauchschwalbe oder Buchfink ein Nest nach Bauplan bauen.", "weg": "Spielecke → Nestwerk", "f": [["Warum baut die Rauchschwalbe mit Lehm?", "Mit Lehm klebt sie ihr Nest an Balken im Stall. Dafür braucht sie Pfützen."], ["Wozu klebt der Buchfink Flechten auf sein Nest?", "Zur Tarnung, damit die Elster es nicht entdeckt."], ["Wohnt ein Vogel das ganze Jahr in seinem Nest?", "Nein. Das Nest dient nur zum Brüten, geschlafen wird auf Zweigen oder in Höhlen."]], "qr": "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27444%27%20height%3D%27444%27%20class%3D%27segno%27%3E%3Cpath%20transform%3D%27scale%2812%29%27%20class%3D%27qrline%27%20stroke%3D%27%231b1a17%27%20d%3D%27M2%202.5h7m4%200h1m4%200h1m1%200h2m1%200h1m1%200h1m2%200h7m-33%201h1m5%200h1m5%200h1m2%200h2m1%200h1m1%200h3m3%200h1m5%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m1%200h2m2%200h1m1%200h3m3%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m3%200h1m5%200h1m3%200h3m1%200h1m1%200h3m1%200h1m-33%201h1m1%200h3m1%200h1m1%200h1m2%200h1m1%200h6m3%200h2m2%200h1m1%200h3m1%200h1m-33%201h1m5%200h1m1%200h1m1%200h1m1%200h3m2%200h1m3%200h1m4%200h1m5%200h1m-33%201h7m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m1%200h7m-25%201h1m1%200h1m1%200h1m3%200h1m3%200h4m-24%201h1m1%200h5m4%200h1m1%200h2m2%200h1m1%200h1m2%200h1m1%200h1m1%200h5m-30%201h1m2%200h2m1%200h1m1%200h1m1%200h1m1%200h2m1%200h6m1%200h1m2%200h2m1%200h2m1%200h1m-31%201h1m1%200h1m1%200h4m2%200h6m6%200h3m1%200h1m1%200h2m-32%201h1m1%200h2m1%200h1m1%200h1m1%200h5m2%200h3m1%200h2m1%200h1m1%200h2m1%200h3m1%200h1m-33%201h2m1%200h2m1%200h1m1%200h1m1%200h2m2%200h1m1%200h1m5%200h2m1%200h1m1%200h3m-30%201h1m3%200h1m3%200h1m4%200h1m1%200h1m2%200h4m1%200h1m2%200h2m2%200h3m-31%201h3m1%200h4m1%200h3m1%200h3m2%200h1m3%200h8m-29%201h1m3%200h1m2%200h3m1%200h2m2%200h1m1%200h2m3%200h2m2%200h2m-31%201h1m1%200h1m1%200h1m1%200h2m1%200h3m1%200h1m1%200h1m1%200h1m1%200h1m2%200h1m1%200h2m1%200h2m3%200h1m-33%201h4m1%200h1m1%200h2m1%200h1m1%200h1m1%200h1m3%200h3m2%200h2m1%200h2m1%200h4m-32%201h2m1%200h4m2%200h2m1%200h4m1%200h1m6%200h4m1%200h2m-29%201h1m3%200h2m2%200h1m1%200h1m1%200h1m3%200h5m2%200h6m-30%201h2m1%200h2m2%200h1m2%200h1m1%200h2m2%200h2m3%200h1m1%200h1m2%200h2m1%200h1m-32%201h2m3%200h1m3%200h1m1%200h2m2%200h2m2%200h3m1%200h1m2%200h1m5%200h1m-33%201h1m1%200h5m1%200h1m2%200h2m1%200h1m3%200h1m2%200h1m7%200h1m1%200h1m-32%201h1m4%200h1m4%200h5m1%200h1m3%200h5m1%200h5m-31%201h1m3%200h1m1%200h6m1%200h1m3%200h1m4%200h1m1%200h6m1%200h1m-24%201h2m1%200h3m2%200h2m1%200h1m2%200h1m1%200h1m3%200h1m1%200h1m1%200h1m-33%201h7m7%200h2m1%200h1m2%200h1m1%200h3m1%200h1m1%200h1m1%200h2m-32%201h1m5%200h1m1%200h1m2%200h1m1%200h1m2%200h6m1%200h2m3%200h3m-31%201h1m1%200h3m1%200h1m1%200h2m1%200h2m3%200h1m2%200h2m1%200h1m1%200h6m1%200h1m-32%201h1m1%200h3m1%200h1m1%200h1m2%200h1m3%200h1m2%200h4m1%200h3m2%200h5m-33%201h1m1%200h3m1%200h1m1%200h3m1%200h1m2%200h2m9%200h2m2%200h1m-31%201h1m5%200h1m2%200h2m3%200h2m5%200h3m1%200h1m2%200h3m-31%201h7m1%200h2m1%200h1m1%200h1m1%200h1m1%200h1m1%200h1m2%200h4m1%200h1m3%200h1%27%2F%3E%3C%2Fsvg%3E"}];
+(function () {
+  "use strict";
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  function el(t, a, txt) { var e = document.createElement(t); if (a) for (var k in a) e.setAttribute(k, a[k]); if (txt != null) e.textContent = txt; return e; }
+  var wahl = document.getElementById("wahl"), box = document.getElementById("spiele"), aktiv = S[0].id;
+  var start = (location.hash || "").slice(1); if (S.some(function (s) { return s.id === start; })) aktiv = start;
+  S.forEach(function (s) {
+    var b = el("button", { type: "button", "data-id": s.id }, s.n);
+    b.addEventListener("click", function () { aktiv = s.id; history.replaceState(null, "", "#" + s.id); zeigen(); });
+    wahl.appendChild(b);
+    var sec = el("section", { class: "spiel", id: "s-" + s.id });
+    sec.appendChild(el("h3", null, s.n));
+    sec.appendChild(el("p", { class: "was" }, s.was + " Gehört zum " + s.pass_ + "."));
+    var r = el("div", { class: "knopfreihe noprint" });
+    r.appendChild(el("a", { class: "knopf", href: s.url, target: "_blank", rel: "noopener" }, "Spiel öffnen"));
+    r.appendChild(el("a", { class: "knopf zart", href: s.url + "?tafel", target: "_blank", rel: "noopener" }, "Am Board öffnen"));
+    sec.appendChild(r);
+    s.f.forEach(function (q, i) {
+      var d = el("details", { class: "frage" });
+      d.appendChild(el("summary", null, (i + 1) + ". " + q[0]));
+      d.appendChild(el("p", null, q[1]));
+      sec.appendChild(d);
+    });
+    box.appendChild(sec);
+  });
+  function akt() { return S.filter(function (x) { return x.id === aktiv; })[0]; }
+  // PDF auf iOS über das Teilen-Menü (wie bei den Infoblättern)
+  var dateien = {};
+  function pdfHolen(url, fertig) {
+    if (dateien[url]) return fertig(dateien[url]);
+    if (!(window.fetch && navigator.share && navigator.canShare)) return fertig(null);
+    fetch(url).then(function (r) { return r.blob(); }).then(function (b) {
+      var f = new File([b], url.split("/").pop(), { type: "application/pdf" });
+      dateien[url] = navigator.canShare({ files: [f] }) ? f : null; fertig(dateien[url]);
+    }).catch(function () { fertig(null); });
+  }
+  function pdfTeilen(url, titel) {
+    var f = dateien[url];
+    if (f) navigator.share({ files: [f], title: titel }).catch(function () {}); else location.href = url;
+  }
+  function mailtext(s) {
+    var b = "Hallo,\n\nfür meine Biologie-Stunde habe ich eine Vertretung ohne Vorbereitung:\n" +
+      "Die Klasse spielt in Einzelarbeit das Lernspiel „" + s.n + "“ auf bio.mibaso.de (Spielecke).\n\n" +
+      "Klasse: \nRaum: \nStunde: \n\n" +
+      "Direkt zum Spiel: " + s.url + "\n" +
+      "Ablauf, drei Abschlussfragen mit Antworten und QR-Code fürs Board: https://mibaso.de/schule/vertretung/#" + s.id + "\n" +
+      "Vertretungsblatt zum Ausdrucken: https://mibaso.de/schule/vertretungsblatt-" + s.id + ".pdf\n\n" +
+      "Vielen Dank!\n";
+    return b;
+  }
+  function zeigen() {
+    var s = akt();
+    S.forEach(function (x) {
+      document.getElementById("s-" + x.id).classList.toggle("an", x.id === aktiv);
+      wahl.querySelector('[data-id="' + x.id + '"]').setAttribute("aria-pressed", x.id === aktiv ? "true" : "false");
+    });
+    var blatt = "../vertretungsblatt-" + s.id;
+    var bl = document.getElementById("blatt");
+    bl.href = ios ? blatt + ".pdf" : blatt + ".html?druck=1";
+    bl.textContent = "🖨️ Vertretungsblatt „" + s.n + "“";
+    if (ios) pdfHolen(blatt + ".pdf", function () {});
+    document.getElementById("mail").href = "mailto:?subject=" + encodeURIComponent("Vertretung Biologie: Lernspiel „" + s.n + "“") + "&body=" + encodeURIComponent(mailtext(s));
+    if (navigator.share) { var t = document.getElementById("teilen"); t.hidden = false; }
+  }
+  document.getElementById("blatt").addEventListener("click", function (e) {
+    if (!ios) return; e.preventDefault(); var s = akt(); pdfTeilen("../vertretungsblatt-" + s.id + ".pdf", "Vertretungsblatt " + s.n);
+  });
+  document.getElementById("teilen").addEventListener("click", function () {
+    var s = akt(), url = "../vertretungsblatt-" + s.id + ".pdf", txt = mailtext(s);
+    pdfHolen(url, function (f) {
+      var d = { title: "Vertretung Biologie: " + s.n, text: txt };
+      if (f) d.files = [f];
+      navigator.share(d).catch(function () {});
+    });
+  });
+  var ALLE = "../vertretung-alle-fragen.pdf";
+  if (ios) { document.getElementById("ios-hinweis").hidden = false; pdfHolen(ALLE, function () {}); }
+  document.getElementById("alle").addEventListener("click", function () {
+    if (ios) return pdfTeilen(ALLE, "Vertretungsstunde: alle Fragen");
+    document.querySelectorAll(".frage").forEach(function (d) { d.open = true; });
+    window.print();
+  });
+  window.addEventListener("beforeprint", function () { document.querySelectorAll(".frage").forEach(function (d) { d.open = true; }); });
+  var eb = document.getElementById("qrEbene");
+  document.getElementById("qr").addEventListener("click", function () {
+    var s = akt();
+    document.getElementById("qrTitel").textContent = "Heute: " + s.n;
+    document.getElementById("qrBild").src = s.qr;
+    document.getElementById("qrAdr").textContent = "oder: bio.mibaso.de → " + s.weg;
+    eb.classList.add("offen");
+    var h = document.documentElement; if (h.requestFullscreen) h.requestFullscreen().catch(function () {});
+  });
+  function zu() { eb.classList.remove("offen"); if (document.fullscreenElement) document.exitFullscreen(); }
+  document.getElementById("qrZu").addEventListener("click", zu);
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") zu(); });
+  zeigen();
+})();
+</script>
+<script src="/assets/zaehler.js" defer></script>
+</body>
+</html>
