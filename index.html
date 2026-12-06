@@ -80,7 +80,9 @@
   .willkommen .merkmale{margin-top:9px;font-size:11.5px;letter-spacing:.05em;
     color:#8a8070;}
 
-  /* „Als App aufs Handy" — aufklappbar, wie in Media */
+  /* „Als App installieren" – Knopf kommt aus /installieren.js */
+  html.als-app .install-bubble{display:none;}
+  .install-bubble .mbi-knopf{font-size:13px;padding:6px 13px;font-family:var(--sans);}
   .install-bubble{margin-top:14px;}
   .bubble-trigger{display:inline-flex;align-items:center;gap:6px;cursor:pointer;
     background:none;color:var(--leise);border:1px solid var(--linie);border-radius:999px;
@@ -158,7 +160,7 @@
     .willkommen p{font-size:12.5px;line-height:1.45;}
     .willkommen .merkmale{margin-top:6px;font-size:11px;}
     .install-bubble{margin-top:9px;}
-    .bubble-trigger{font-size:11px;padding:5px 11px;}
+    .bubble-trigger,.install-bubble .mbi-knopf{font-size:11px;padding:5px 11px;}
     footer{margin-top:4px;padding:8px 10px;
       padding-bottom:max(9px,calc(env(safe-area-inset-bottom) + 5px));}
     footer .chips{margin-bottom:4px;}
@@ -202,7 +204,7 @@
     .willkommen p{font-size:11px;line-height:1.3;}
     .willkommen .merkmale{margin-top:4px;font-size:10px;}
     .install-bubble{margin-top:6px;}
-    .bubble-trigger{font-size:10px;padding:3px 9px;}
+    .bubble-trigger,.install-bubble .mbi-knopf{font-size:10px;padding:3px 9px;}
     footer{margin-top:2px;padding-top:6px;padding-bottom:max(6px,calc(env(safe-area-inset-bottom) + 3px));}
     footer .chips{margin-bottom:3px;}
     footer .chip{font-size:10.5px;padding:2px 9px;}
@@ -315,23 +317,7 @@
     kleine Zeitreise.</p>
     <p class="merkmale">Kostenlos · Ohne Anmeldung · <a href="schule/">Für Schulen</a></p>
 
-    <div class="install-bubble" id="installBubble">
-      <button class="bubble-trigger" id="bubbleTrigger" aria-expanded="false" aria-controls="bubbleContent">
-        <span aria-hidden="true">📱</span>
-        <span>Als App aufs Handy legen</span>
-        <span class="chevron" aria-hidden="true">▾</span>
-      </button>
-      <div class="bubble-content" id="bubbleContent">
-        <p><strong>iPhone / iPad:</strong> Oben rechts auf das <em>Teilen-Symbol</em>
-        → <em>„In Chrome (alternativ Safari) öffnen“</em>. Dort noch einmal das
-        <em>Teilen-Symbol</em> (evtl. vorher <em>„Mehr anzeigen“</em>) →
-        <em>„Zum Home-Bildschirm“</em> → <em>„Hinzufügen“</em>.</p>
-        <p><strong>Android:</strong> Oben rechts auf die <em>drei Punkte</em> tippen,
-        dann <em>„App installieren“</em> bzw. <em>„Zum Startbildschirm hinzufügen“</em>.</p>
-        <p class="hinweis">Danach liegt mibaso.de wie eine echte App auf deinem
-        Startbildschirm – alle acht Apps nur einen Fingertipp entfernt.</p>
-      </div>
-    </div>
+    <div class="install-bubble" data-mibaso-install></div>
   </div>
 </main>
 
@@ -348,24 +334,12 @@
 </footer>
 
 <script>
-/* „Als App aufs Handy" — auf- und zuklappen. Läuft die Seite bereits als
-   installierte App, ist der Hinweis überflüssig und wird ausgeblendet. */
+/* In der installierten App den Hinweis-Platz freigeben (Layout-Klasse).
+   Der Knopf „Als App installieren“ selbst kommt aus /installieren.js. */
 (function () {
-  var bubble  = document.getElementById('installBubble');
-  var trigger = document.getElementById('bubbleTrigger');
-  var inhalt  = document.getElementById('bubbleContent');
-  if (!bubble || !trigger || !inhalt) return;
   var alsApp = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
                || window.navigator.standalone === true;
-  if (alsApp) {
-    document.documentElement.classList.add('als-app');
-    bubble.style.display = 'none';
-    return;
-  }
-  trigger.addEventListener('click', function () {
-    var offen = inhalt.classList.toggle('offen');
-    trigger.setAttribute('aria-expanded', offen ? 'true' : 'false');
-  });
+  if (alsApp) document.documentElement.classList.add('als-app');
 })();
 
 /* Service Worker + vollautomatische Aktualisierung (wie bei den anderen Apps):
@@ -400,5 +374,6 @@ if ('serviceWorker' in navigator) {
   });
 }
 </script>
+<script src="/installieren.js" defer data-app="Mibaso" data-farbe="#2F4F3E"></script>
 </body>
 </html>
